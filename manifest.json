@@ -1,0 +1,22 @@
+{
+  "name": "Gaby_nails_ salón",
+  "short_name": "Gaby_nails_",
+  "description": "Uñas y belleza - Tu espacio de cuidado personal",
+  "start_url": "/gabynailssalon/",
+  "scope": "/gabynailssalon/",
+  "display": "standalone",
+  "background_color": "#ec4899",
+  "theme_color": "#ec4899",
+  "icons": [
+    {
+      "src": "/gabynailssalon/icons/icon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/gabynailssalon/icons/icon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
