@@ -1,6 +1,6 @@
 // sw.js - Service Worker para Gaby_nails_ salón
 
-const CACHE_NAME = 'gabynailssalon-v1';
+const CACHE_NAME = 'gabynailssalon-v49';
 const urlsToCache = [
   '/gabynailssalon/',
   '/gabynailssalon/index.html',
@@ -17,7 +17,16 @@ const urlsToCache = [
   '/gabynailssalon/icons/icon-152x152.png',
   '/gabynailssalon/icons/icon-192x192.png',
   '/gabynailssalon/icons/icon-384x384.png',
-  '/gabynailssalon/icons/icon-512x512.png'
+  '/gabynailssalon/icons/icon-512x512.png',
+  '/gabynailssalon/vendor/react.production.min.js',
+  '/gabynailssalon/vendor/react-dom.production.min.js',
+  '/gabynailssalon/vendor/babel.min.js',
+  '/gabynailssalon/vendor/bcrypt.min.js',
+  '/gabynailssalon/vendor/tailwind-browser.js',
+  '/gabynailssalon/vendor/lucide/lucide.css',
+  '/gabynailssalon/vendor/lucide/lucide.woff2',
+  '/gabynailssalon/utils/push-config.js',
+  '/gabynailssalon/utils/push-notifications.js'
 ];
 
 // ============================================
@@ -137,6 +146,51 @@ self.addEventListener('message', event => {
       });
     });
   }
+});
+
+// ============================================
+// WEB PUSH OPCIONAL
+// ============================================
+self.addEventListener('push', event => {
+  let payload = {};
+
+  try {
+    payload = event.data ? event.data.json() : {};
+  } catch (error) {
+    payload = {
+      title: 'RservasRoma',
+      body: event.data ? event.data.text() : 'Tienes una nueva notificación'
+    };
+  }
+
+  const title = payload.title || 'RservasRoma';
+  const options = {
+    body: payload.body || 'Tienes una nueva notificación',
+    icon: '/gabynailssalon/icons/icon-192x192.png',
+    badge: '/gabynailssalon/icons/icon-96x96.png',
+    tag: payload.tag || 'rservasroma',
+    data: {
+      url: payload.url || '/gabynailssalon/admin.html',
+      ...(payload.data || {})
+    }
+  };
+
+  event.waitUntil(self.registration.showNotification(title, options));
+});
+
+self.addEventListener('notificationclick', event => {
+  event.notification.close();
+
+  const targetUrl = event.notification?.data?.url || '/gabynailssalon/admin.html';
+  event.waitUntil(
+    clients.matchAll({ type: 'window', includeUncontrolled: true }).then(clientList => {
+      for (const client of clientList) {
+        if (client.url.includes(targetUrl) && 'focus' in client) return client.focus();
+      }
+      if (clients.openWindow) return clients.openWindow(targetUrl);
+      return null;
+    })
+  );
 });
 
 console.log('✅ Service Worker configurado para Gaby_nails_ salón');
