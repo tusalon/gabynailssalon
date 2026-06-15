@@ -1,6 +1,6 @@
 // sw.js - Service Worker para Gaby_nails_ salón
 
-const CACHE_NAME = 'gabynailssalon-v49';
+const CACHE_NAME = 'gabynailssalon-v56';
 const urlsToCache = [
   '/gabynailssalon/',
   '/gabynailssalon/index.html',
